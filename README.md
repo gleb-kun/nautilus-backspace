@@ -27,3 +27,8 @@ nautilus -q
 ```
 
 Open Files again after running these commands.
+
+## Tested on
+
+- Debian 13 (Trixie), with Nautilus 48.3 and GTK 4.18 libraries.
+- Arch Linux (x86_64), with GNOME 51.1 on Wayland.
