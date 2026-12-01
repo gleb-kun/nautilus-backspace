@@ -23,4 +23,23 @@ trap 'rm -f -- "$tmp_file"' EXIT
 install -m 0644 -- "$source_file" "$tmp_file"
 mv -fT -- "$tmp_file" "$target_file"
 
-printf '%s\n' 'Extension installed. Run nautilus -q and reopen Files.'
+loader_found=false
+for loader in /usr/lib*/nautilus/extensions-*/libnautilus-python.so \
+    /usr/lib/*/nautilus/extensions-*/libnautilus-python.so \
+    /usr/local/lib*/nautilus/extensions-*/libnautilus-python.so \
+    /usr/local/lib/*/nautilus/extensions-*/libnautilus-python.so; do
+    if [ -f "$loader" ]; then
+        loader_found=true
+        break
+    fi
+done
+
+printf '%s\n' 'Extension file installed.'
+if [ "$loader_found" = true ]; then
+    printf '%s\n' 'Run nautilus -q and reopen Files.'
+else
+    printf '%s\n' \
+        'Warning: Nautilus Python loader not found in standard library paths.' \
+        'Install nautilus-python (Arch/Fedora) or python3-nautilus (Debian/Ubuntu).' \
+        'Then run nautilus -q and reopen Files.' >&2
+fi
